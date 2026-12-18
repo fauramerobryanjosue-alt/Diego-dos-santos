@@ -403,8 +403,8 @@
       <p class="subtitle">con <span class="name">Diego dos Santos</span> 🎧</p>
       <div class="rules">
         <span class="rule">🗡️ Corta <b>notas, vinilos y micros</b></span>
-        <span class="rule">💣 No cortes el <span class="bad">silencio</span></span>
-        <span class="rule">❤️ Si fallas <b>3</b>, se acabó…</span>
+        <span class="rule">💣 Solo las <span class="bad">bombas</span> matan: no cortes el silencio</span>
+        <span class="rule">❤️ Tienes <b>3 vidas</b> · si se te escapa una nota, no pasa nada</span>
         <span class="rule">🌟 El vinilo dorado da <b>+5</b> y cámara lenta</span>
         <span class="rule" id="cutRule">🔪 Cada <b>3 cortes</b> cambia la música</span>
       </div>
@@ -1581,13 +1581,8 @@ function frame(now){
       if (o.x < o.r * 0.6) { o.x = o.r * 0.6; o.vx = Math.abs(o.vx); }
       if (o.x > W - o.r * 0.6) { o.x = W - o.r * 0.6; o.vx = -Math.abs(o.vx); }
       if (o.y - o.r > H + 30 && o.vy > 0){
+        /* Solo las bombas matan: dejar caer una nota no quita vida */
         objects.splice(i, 1);
-        if (o.kind !== "bomb" && o.kind !== "gold" && o.kind !== "heart"){
-          tone(330, 0.3, "triangle", 0.18, 0, 165);
-          floater(Math.max(70, Math.min(W - 70, o.x)), H - 90, "¡Se escapó! 💨", "#ff8f9e", 24);
-          loseLife(null);
-          if (state !== "playing") break;
-        }
       }
     }
   }
